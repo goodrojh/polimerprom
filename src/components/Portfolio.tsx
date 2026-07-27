@@ -3,6 +3,7 @@ import { ArrowUpRight, X } from 'lucide-react'
 import { categories, objects, type WorkObject } from '../data/site'
 import Section from './Section'
 import Reveal from './Reveal'
+import { asset } from '../lib/assets'
 
 function Meta({ k, v }: { k: string; v: string }) {
   return (
@@ -36,7 +37,7 @@ function Detail({ item, onClose }: { item: WorkObject; onClose: () => void }) {
       >
         <div className="relative">
           <img
-            src={item.image}
+            src={asset(item.image)}
             alt={`${item.title} — ${item.place}`}
             className="w-full aspect-[3/2] md:aspect-[16/7] object-cover"
           />
@@ -137,7 +138,7 @@ export default function Portfolio() {
             >
               <div className="relative overflow-hidden">
                 <img
-                  src={o.image}
+                  src={asset(o.image)}
                   alt={`${o.title} — ${o.place}`}
                   loading="lazy"
                   className="w-full aspect-[3/2] object-cover transition-transform duration-700 group-hover:scale-[1.04]"

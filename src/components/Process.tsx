@@ -1,6 +1,7 @@
 import { process } from '../data/site'
 import Section from './Section'
 import Reveal from './Reveal'
+import { asset } from '../lib/assets'
 
 const shots = [
   {
@@ -43,7 +44,7 @@ export default function Process() {
           <Reveal key={s.src} delay={0.05 * i} className="flex flex-col gap-4">
             <div className="cut-card overflow-hidden border border-white/12">
               <img
-                src={s.src}
+                src={asset(s.src)}
                 alt={s.title}
                 loading="lazy"
                 className="w-full aspect-[4/3] object-cover"

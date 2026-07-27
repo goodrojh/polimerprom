@@ -1,14 +1,15 @@
 import { ArrowRight, Mail, MessageSquare, Phone } from 'lucide-react'
 import Nav from './Nav'
 import { contacts } from '../data/site'
+import { asset } from '../lib/assets'
 
 export default function Hero() {
   return (
     <div id="top" className="h-[100svh] w-full bg-black p-3 md:p-4 font-inter">
       <div className="w-full h-full rounded-2xl flex flex-col overflow-hidden relative bg-black">
         <video
-          src="/video/hero.mp4"
-          poster="/img/hero-warehouse.webp"
+          src={asset('video/hero.mp4')}
+          poster={asset('img/hero-warehouse.webp')}
           autoPlay
           loop
           muted

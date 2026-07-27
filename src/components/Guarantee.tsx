@@ -2,6 +2,7 @@ import { Check } from 'lucide-react'
 import { guarantees, stats } from '../data/site'
 import Section from './Section'
 import Reveal from './Reveal'
+import { asset } from '../lib/assets'
 
 export default function Guarantee() {
   return (
@@ -32,7 +33,7 @@ export default function Guarantee() {
         <Reveal delay={0.1} className="lg:col-span-5 flex flex-col gap-6">
           <div className="cut-media overflow-hidden border border-white/12">
             <img
-              src="/img/about-exterior.webp"
+              src={asset('img/about-exterior.webp')}
               alt="Производственный корпус, на котором выполнялись работы"
               loading="lazy"
               className="w-full h-[260px] md:h-[340px] object-cover"
