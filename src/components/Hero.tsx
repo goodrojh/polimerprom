@@ -1,129 +1,92 @@
-import { ArrowRight, Mail, MessageSquare, Phone } from 'lucide-react'
-import Nav from './Nav'
+import { ArrowRight, Phone } from 'lucide-react'
 import { contacts } from '../data/site'
 import { asset } from '../lib/assets'
 
+const facts = [
+  { k: 'Гарантия', v: '5 лет по договору' },
+  { k: 'Смета', v: 'за 24 часа, без доплат' },
+  { k: 'График', v: 'без остановки производства' },
+]
+
 export default function Hero() {
   return (
-    <div id="top" className="h-[100svh] w-full bg-black p-3 md:p-4 font-inter">
-      <div className="w-full h-full rounded-2xl flex flex-col overflow-hidden relative bg-black">
-        <video
-          src={asset('video/hero.mp4')}
-          poster={asset('img/hero-warehouse.webp')}
-          autoPlay
-          loop
-          muted
-          playsInline
-          className="absolute inset-0 w-full h-full object-cover anim-fade"
-          style={{ animationDelay: '0.2s' }}
-        />
-
-        {/* Затемнение: видео светлое, белый текст без него не читается */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/30 to-black/85" />
-
-        <Nav />
-
-        <div className="relative z-10 flex-1 flex flex-col justify-between px-6 md:px-10 pb-8 md:pb-10 overflow-hidden">
-          <div className="flex-1 flex items-center relative">
-            <div
-              className="anim-stagger hidden lg:flex flex-col gap-6 absolute left-0 top-[18%]"
-              style={{ animationDelay: '0.4s' }}
-            >
-              <p className="text-white/80 text-base leading-relaxed max-w-[220px]">
-                Обследуем основание
-                <br />
-                и считаем смету
-                <br />
-                за 24 часа
-              </p>
-
-              <div className="flex flex-col gap-2 mt-4">
-                <div className="flex items-center gap-1">
-                  <span className="w-4 h-4 rounded-full border border-white/40" />
-                  <span className="w-4 h-4 rounded-full border border-white/40" />
-                </div>
-                <div className="flex items-center gap-2 mt-2">
-                  <span className="text-white/70 text-xs">
-                    Выезд замерщика
-                    <br />
-                    бесплатно
-                  </span>
-                  <span className="text-white/50 text-xs">01</span>
-                </div>
-              </div>
-            </div>
-
-            <div className="anim-stagger w-full text-center" style={{ animationDelay: '0.5s' }}>
-              <h1
-                className="text-white text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-normal leading-[1.1] tracking-[-0.04em]"
-                style={{ textShadow: '0 2px 12px rgba(0,0,0,0.25)' }}
-              >
-                Промышленный пол,
-                <br />
-                который переживёт
-                <br />
-                ваше оборудование
-              </h1>
-            </div>
+    <section id="top" className="px-4 md:px-6 lg:px-10 pt-12 md:pt-20 pb-16 md:pb-24">
+      <div className="max-w-[1400px] mx-auto flex flex-col gap-10 md:gap-14">
+        <div className="anim-stagger flex flex-col gap-6" style={{ animationDelay: '0.1s' }}>
+          <div className="flex items-center gap-3">
+            <span className="w-1.5 h-1.5 bg-ink-3 rounded-full" />
+            <span className="text-ink-3 text-[11px] md:text-xs tracking-[0.24em] uppercase">
+              Устройство полов под ключ
+            </span>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 items-center mt-8">
-            <div
-              className="anim-stagger flex items-center justify-center md:justify-end"
-              style={{ animationDelay: '0.7s' }}
-            >
-              <p className="text-white text-sm leading-relaxed max-w-[260px] text-center md:text-left md:ml-auto">
-                Эпоксид, полиуретан и ПУ-цемент для складов, пищевых цехов, фармы и паркингов.
-                От 450 ₽/м².
-              </p>
-            </div>
+          <h1 className="text-ink text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-medium leading-[1.03] tracking-[-0.04em]">
+            Промышленный пол,
+            <br className="hidden sm:block" /> который переживёт
+            <br className="hidden sm:block" /> ваше оборудование
+          </h1>
+        </div>
 
-            <div
-              className="anim-stagger flex flex-col items-center gap-8 md:gap-24"
-              style={{ animationDelay: '0.85s' }}
-            >
-              <span className="text-white text-2xl md:text-3xl font-medium">Гарантия 5 лет</span>
+        <div
+          className="anim-stagger grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-end"
+          style={{ animationDelay: '0.25s' }}
+        >
+          <p className="lg:col-span-6 text-ink-2 text-base md:text-lg leading-relaxed max-w-[620px]">
+            Эпоксидные, полиуретановые и полиуретан-цементные покрытия для складов, пищевых
+            производств, цехов, паркингов и фармы. От 450 ₽/м² под ключ вместе с подготовкой
+            основания.
+          </p>
 
-              <a
-                href="#calc"
-                className="w-full max-w-[280px] py-3.5 bg-white flex items-center justify-center gap-2 text-black hover:bg-white/90 transition-colors group btn-cut"
-              >
-                <span className="text-sm font-medium">Рассчитать стоимость</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
-            </div>
-
-            <div
-              className="anim-stagger flex items-center justify-center md:justify-end gap-3"
-              style={{ animationDelay: '1s' }}
+          <div className="lg:col-span-6 flex flex-col sm:flex-row gap-3 lg:justify-end">
+            <a
+              href="#calc"
+              className="px-7 py-4 bg-ink text-surface text-sm font-medium flex items-center justify-center gap-2 hover:bg-ink-2 transition-colors group btn-cut"
             >
-              <a
-                href={contacts.phoneHref}
-                aria-label="Позвонить"
-                className="w-10 h-10 bg-white flex items-center justify-center text-black hover:bg-white/90 transition-colors btn-cut-sm"
-              >
+              <span>Рассчитать стоимость</span>
+              <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+            </a>
+
+            <a
+              href={contacts.phoneHref}
+              className="px-7 py-4 text-ink text-sm font-medium btn-cut-border"
+            >
+              <span className="flex items-center justify-center gap-2">
                 <Phone className="w-4 h-4" />
-              </a>
-              <a
-                href={contacts.max}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Написать в МАКС"
-                className="w-10 h-10 bg-white flex items-center justify-center text-black hover:bg-white/90 transition-colors btn-cut-sm"
-              >
-                <MessageSquare className="w-4 h-4" />
-              </a>
-              <a
-                href={contacts.emailHref}
-                aria-label="Написать на почту"
-                className="w-10 h-10 bg-white flex items-center justify-center text-black hover:bg-white/90 transition-colors btn-cut-sm"
-              >
-                <Mail className="w-4 h-4" />
-              </a>
-            </div>
+                {contacts.phone}
+              </span>
+            </a>
           </div>
         </div>
+
+        <div
+          className="anim-fade cut-media overflow-hidden border border-line bg-surface"
+          style={{ animationDelay: '0.4s' }}
+        >
+          <video
+            src={asset('video/hero.mp4')}
+            poster={asset('img/hero-warehouse.webp')}
+            autoPlay
+            loop
+            muted
+            playsInline
+            className="w-full aspect-[4/3] sm:aspect-[16/9] lg:aspect-[21/9] object-cover"
+          />
+        </div>
+
+        <div
+          className="anim-stagger grid grid-cols-1 sm:grid-cols-3 gap-6 md:gap-10"
+          style={{ animationDelay: '0.5s' }}
+        >
+          {facts.map((f) => (
+            <div key={f.k} className="flex flex-col gap-1.5 pt-5 border-t border-line">
+              <span className="text-ink-3 text-[10px] tracking-[0.2em] uppercase">{f.k}</span>
+              <span className="text-ink text-lg md:text-xl font-medium tracking-[-0.02em]">
+                {f.v}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   )
 }

@@ -6,6 +6,17 @@ export default {
       fontFamily: {
         inter: ['Inter', 'sans-serif'],
       },
+      colors: {
+        // Светлая тёплая база, чтобы белый не бил по глазам
+        bg: '#f2f1ee',
+        surface: '#ffffff',
+        line: '#e3e2de',
+        ink: {
+          DEFAULT: '#16181c', // заголовки и основной текст
+          2: '#585d64', // подписи и абзацы
+          3: '#8b9097', // метки, номера, вспомогательное
+        },
+      },
     },
   },
   plugins: [],

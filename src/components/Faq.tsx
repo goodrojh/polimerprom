@@ -10,34 +10,34 @@ export default function Faq() {
   return (
     <Section
       id="faq"
-      eyebrow="Вопросы, которые задают на объекте"
+      eyebrow="Вопросы с объекта"
       title={
         <>
           Отвечаем так же,
-          <br className="hidden md:block" /> как отвечаем главному инженеру
+          <br className="hidden md:block" /> как главному инженеру
         </>
       }
       lead="Без маркетинга: где полимерный пол работает, где он не нужен и что именно ломается, если нарушить технологию."
     >
-      <div className="border-t border-white/10 max-w-[1000px]">
+      <div className="border-t border-line max-w-[980px]">
         {faq.map((f, i) => {
           const isOpen = open === i
           return (
-            <Reveal key={f.q} delay={0.02 * i} className="border-b border-white/10">
+            <Reveal key={f.q} delay={0.02 * i} className="border-b border-line">
               <button
                 type="button"
                 onClick={() => setOpen(isOpen ? null : i)}
                 aria-expanded={isOpen}
-                className="w-full py-7 md:py-8 flex items-start justify-between gap-6 text-left group"
+                className="w-full py-6 md:py-7 flex items-start justify-between gap-6 text-left group"
               >
-                <h3 className="text-white text-lg md:text-2xl tracking-[-0.03em] leading-snug">
+                <h3 className="text-ink text-lg md:text-xl font-medium tracking-[-0.025em] leading-snug">
                   {f.q}
                 </h3>
                 <span
                   className={`w-9 h-9 shrink-0 flex items-center justify-center btn-cut-sm transition-all duration-300 ${
                     isOpen
-                      ? 'bg-white text-black rotate-45'
-                      : 'bg-white/[0.08] text-white/70 group-hover:bg-white/15'
+                      ? 'bg-ink text-surface rotate-45'
+                      : 'bg-surface text-ink-2 group-hover:bg-line'
                   }`}
                 >
                   <Plus className="w-4 h-4" />
@@ -50,7 +50,7 @@ export default function Faq() {
                 }`}
               >
                 <div className="overflow-hidden">
-                  <p className="text-white/60 text-sm md:text-base leading-relaxed pb-8 max-w-[820px]">
+                  <p className="text-ink-2 text-[15px] md:text-base leading-relaxed pb-7 max-w-[800px]">
                     {f.a}
                   </p>
                 </div>
